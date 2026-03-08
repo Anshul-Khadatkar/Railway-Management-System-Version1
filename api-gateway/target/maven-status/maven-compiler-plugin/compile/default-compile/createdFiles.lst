@@ -1,0 +1,4 @@
+com\railway\api_gateway\ApiGatewayApplication.class
+com\railway\api_gateway\filters\GlobalLoggingFilter.class
+com\railway\api_gateway\config\GatewayConfig.class
+com\railway\api_gateway\controller\GatewayController.class

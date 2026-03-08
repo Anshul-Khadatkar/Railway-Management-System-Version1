@@ -1,0 +1,625 @@
+{
+	"info": {
+		"_postman_id": "route-service-api-collection",
+		"name": "Route Service API",
+		"description": "Railway Management System - Route Service API Testing Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "route-service"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/actuator/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"actuator",
+						"health"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Test Connectivity",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response has service info\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('status');",
+							"    pm.expect(jsonData).to.have.property('service');",
+							"    pm.expect(jsonData.status).to.eql('UP');",
+							"    pm.expect(jsonData.service).to.eql('route-service');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/test/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"test",
+						"health"
+					]
+				}
+			},
+			"response": []
+		}
+,
+		{
+			"name": "Create Route - Mumbai to Delhi",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"pm.test(\"Response has route data\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('routeId');",
+							"    pm.expect(jsonData).to.have.property('routeName');",
+							"    pm.expect(jsonData.routeName).to.eql('Mumbai-Delhi Express');",
+							"});",
+							"",
+							"if (pm.response.code === 201) {",
+							"    var jsonData = pm.response.json();",
+							"    pm.environment.set('route_id_1', jsonData.routeId);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"routeName\": \"Mumbai-Delhi Express\",\n    \"sourceStationId\": 1,\n    \"destinationStationId\": 2,\n    \"totalDistance\": 1384.0\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/routes",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"routes"
+					]
+				}
+			},
+			"response": []
+		}
+,
+		{
+			"name": "Create Route - Chennai to Bangalore",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"pm.test(\"Response has route data\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('routeId');",
+							"    pm.expect(jsonData).to.have.property('routeName');",
+							"    pm.expect(jsonData.routeName).to.eql('Chennai-Bangalore Express');",
+							"});",
+							"",
+							"if (pm.response.code === 201) {",
+							"    var jsonData = pm.response.json();",
+							"    pm.environment.set('route_id_2', jsonData.routeId);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"routeName\": \"Chennai-Bangalore Express\",\n    \"sourceStationId\": 3,\n    \"destinationStationId\": 4,\n    \"totalDistance\": 362.0\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/routes",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"routes"
+					]
+				}
+			},
+			"response": []
+		}
+,
+		{
+			"name": "Create Route - Invalid Data (Validation Test)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"pm.test(\"Response has validation errors\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('validationErrors');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"routeName\": \"\",\n    \"sourceStationId\": -1,\n    \"destinationStationId\": null,\n    \"totalDistance\": -100.0\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/routes",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"routes"
+					]
+				}
+			},
+			"response": []
+		}
+,
+		{
+			"name": "Add Station to Route - Intermediate Station",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"pm.test(\"Response has station data\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('stationId');",
+							"    pm.expect(jsonData).to.have.property('stopOrder');",
+							"    pm.expect(jsonData).to.have.property('distanceFromSource');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stationId\": 5,\n    \"stopOrder\": 1,\n    \"distanceFromSource\": 692.0\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/routes/{{route_id_1}}/stations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"routes",
+						"{{route_id_1}}",
+						"stations"
+					]
+				}
+			},
+			"response": []
+		}
+,
+		{
+			"name": "Add Another Station to Route",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"pm.test(\"Response has station data\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('stationId');",
+							"    pm.expect(jsonData.stationId).to.eql(6);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stationId\": 6,\n    \"stopOrder\": 2,\n    \"distanceFromSource\": 1100.0\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/routes/{{route_id_1}}/stations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"routes",
+						"{{route_id_1}}",
+						"stations"
+					]
+				}
+			},
+			"response": []
+		}
+,
+		{
+			"name": "Add Station to Non-Existent Route",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Response has error message\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('message');",
+							"    pm.expect(jsonData.message).to.include('Route not found');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stationId\": 7,\n    \"stopOrder\": 1,\n    \"distanceFromSource\": 100.0\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/routes/999/stations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"routes",
+						"999",
+						"stations"
+					]
+				}
+			},
+			"response": []
+		}
+,
+		{
+			"name": "Get Route by ID",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response has complete route data\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('routeId');",
+							"    pm.expect(jsonData).to.have.property('routeName');",
+							"    pm.expect(jsonData).to.have.property('sourceStationId');",
+							"    pm.expect(jsonData).to.have.property('destinationStationId');",
+							"    pm.expect(jsonData).to.have.property('totalDistance');",
+							"    pm.expect(jsonData).to.have.property('stations');",
+							"    pm.expect(jsonData.stations).to.be.an('array');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/routes/{{route_id_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"routes",
+						"{{route_id_1}}"
+					]
+				}
+			},
+			"response": []
+		}
+,
+		{
+			"name": "Get Non-Existent Route",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Response has error message\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('message');",
+							"    pm.expect(jsonData.message).to.include('Route not found');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/routes/999",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"routes",
+						"999"
+					]
+				}
+			},
+			"response": []
+		}
+,
+		{
+			"name": "Get Stations by Route ID",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response is an array of stations\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.be.an('array');",
+							"});",
+							"",
+							"pm.test(\"Stations are ordered by stop order\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    if (jsonData.length > 1) {",
+							"        for (let i = 1; i < jsonData.length; i++) {",
+							"            pm.expect(jsonData[i].stopOrder).to.be.greaterThan(jsonData[i-1].stopOrder);",
+							"        }",
+							"    }",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/routes/{{route_id_1}}/stations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"routes",
+						"{{route_id_1}}",
+						"stations"
+					]
+				}
+			},
+			"response": []
+		}
+,
+		{
+			"name": "Get Stations for Non-Existent Route",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Response has error message\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('message');",
+							"    pm.expect(jsonData.message).to.include('Route not found');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/routes/999/stations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"routes",
+						"999",
+						"stations"
+					]
+				}
+			},
+			"response": []
+		}
+,
+		{
+			"name": "Add Station with Invalid Data",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {",
+							"    pm.response.to.have.status(400);",
+							"});",
+							"",
+							"pm.test(\"Response has validation errors\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property('validationErrors');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stationId\": -1,\n    \"stopOrder\": 0,\n    \"distanceFromSource\": -50.0\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/routes/{{route_id_1}}/stations",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"routes",
+						"{{route_id_1}}",
+						"stations"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8085",
+			"type": "string"
+		},
+		{
+			"key": "route_id_1",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "route_id_2",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,11 @@
+{
+    "java.project.sourcePaths": [
+      "eureka-server/src/main/java",
+        "booking-service/src/main/java",
+        "passenger-service/src/main/java",
+        "payment-service/src/main/java"
+    ],
+    "java.project.outputPath": "target/classes",
+    "java.compile.nullAnalysis.mode": "automatic"
+}       "api-gateway/src/main/java",
+   

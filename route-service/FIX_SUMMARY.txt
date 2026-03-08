@@ -1,0 +1,25 @@
+ROUTE SERVICE 500 ERROR FIX
+
+PROBLEM: Spring treating /api/routes as static resource instead of API endpoint
+
+CHANGES MADE:
+1. Fixed database name in application.yml (routesdb -> railway_routes)
+2. Removed conflicting web MVC configurations
+3. Added proper WebConfig.java for resource handling
+4. Added TestController.java for basic connectivity testing
+
+TESTING STEPS:
+1. Restart the Route Service application
+2. Test basic connectivity: GET http://localhost:8085/api/test/health
+3. Test actuator health: GET http://localhost:8085/actuator/health
+4. Test route creation: POST http://localhost:8085/api/routes
+
+PREREQUISITES:
+- MySQL running with 'railway_routes' database
+- Port 8085 available
+- Application restarted after changes
+
+If still getting errors, check:
+- Database connection
+- Port conflicts
+- Application startup logs for errors

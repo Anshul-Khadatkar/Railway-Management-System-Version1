@@ -1,0 +1,104 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      # Enable automatic route discovery from Eureka
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      
+      routes:
+        # User Service Routes
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - StripPrefix=1
+
+        # Station Service Routes  
+        - id: station-service
+          uri: lb://STATION-SERVICE
+          predicates:
+            - Path=/api/stations/**
+          filters:
+            - StripPrefix=1
+
+        # Train Service Routes
+        - id: train-service
+          uri: lb://TRAIN-SERVICE
+          predicates:
+            - Path=/api/trains/**
+          filters:
+            - StripPrefix=1
+
+        # Route Service Routes
+        - id: route-service
+          uri: lb://ROUTE-SERVICE
+          predicates:
+            - Path=/api/routes/**
+          filters:
+            - StripPrefix=1
+
+        # Booking Service Routes
+        - id: booking-service
+          uri: lb://BOOKING-SERVICE
+          predicates:
+            - Path=/api/bookings/**
+          filters:
+            - StripPrefix=1
+
+        # Passenger Service Routes
+        - id: passenger-service
+          uri: lb://PASSENGER-SERVICE
+          predicates:
+            - Path=/api/passengers/**
+          filters:
+            - StripPrefix=1
+
+        # Payment Service Routes
+        - id: payment-service
+          uri: lb://PAYMENT-SERVICE
+          predicates:
+            - Path=/api/payments/**
+          filters:
+            - StripPrefix=1
+
+# Eureka Client Configuration
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
+
+# Actuator Configuration for monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.web: DEBUG
+    com.railway.api_gateway: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

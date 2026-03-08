@@ -1,0 +1,42 @@
+sults
+
+API DOCUMENTATION:
+Visit: http://localhost:8085/swagger-ui.htmlutomated test reL database 'railway_routes' accessible
+- All endpoints assume service is running locally
+
+ENVIRONMENT VARIABLES:
+- base_url: http://localhost:8085 (automatically set)
+- route_id_1: Auto-populated after creating first route
+- route_id_2: Auto-populated after creating second route
+
+RUNNING TESTS:
+1. Import collection
+2. Right-click collection name
+3. Select "Run collection"
+4. Click "Run Route Service API"
+5. View test results
+
+INDIVIDUAL TESTING:
+- Select any request
+- Click "Send"
+- Check "Test Results" tab for a. Open Postman application
+2. Click "Import" button (top left)
+3. Select "Upload Files"
+4. Choose: Route-Service-API.postman_collection.json
+5. Click "Import"
+
+COLLECTION INCLUDES:
+- Health Check endpoint
+- Create Route (valid and invalid data)
+- Add Stations to Routes
+- Get Route by ID
+- Get Stations by Route ID
+- Error handling tests
+- Automated test assertions
+
+PREREQUISITES:
+- Route Service running on http://localhost:8085
+- MySQROUTE SERVICE API - POSTMAN TESTING
+
+IMPORT INSTRUCTIONS:
+1

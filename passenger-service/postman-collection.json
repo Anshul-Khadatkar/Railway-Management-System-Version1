@@ -1,0 +1,149 @@
+{
+	"info": {
+		"_postman_id": "passenger-service-api",
+		"name": "Passenger Service API",
+		"description": "Smart Railway Reservation System - Passenger Service API Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Save Passengers - Valid Request",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"pnr\": \"PNR123456\",\n  \"passengers\": [\n    {\n      \"name\": \"John Doe\",\n      \"age\": 30,\n      \"gender\": \"Male\",\n      \"seatNumber\": \"A1\"\n    },\n    {\n      \"name\": \"Jane Doe\",\n      \"age\": 28,\n      \"gender\": \"Female\",\n      \"seatNumber\": \"A2\"\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/passengers",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "passengers"]
+				}
+			}
+		},
+		{
+			"name": "Get Passengers by PNR - Existing",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/passengers/PNR123456",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "passengers", "PNR123456"]
+				}
+			}
+		},
+		{
+			"name": "Save Passengers - Maximum 6 Passengers",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"pnr\": \"PNR789012\",\n  \"passengers\": [\n    {\"name\": \"Alice Smith\", \"age\": 25, \"gender\": \"Female\", \"seatNumber\": \"B1\"},\n    {\"name\": \"Bob Johnson\", \"age\": 35, \"gender\": \"Male\", \"seatNumber\": \"B2\"},\n    {\"name\": \"Charlie Brown\", \"age\": 40, \"gender\": \"Male\", \"seatNumber\": \"B3\"},\n    {\"name\": \"Diana Prince\", \"age\": 32, \"gender\": \"Female\", \"seatNumber\": \"B4\"},\n    {\"name\": \"Eve Wilson\", \"age\": 29, \"gender\": \"Female\", \"seatNumber\": \"B5\"},\n    {\"name\": \"Frank Miller\", \"age\": 45, \"gender\": \"Male\", \"seatNumber\": \"B6\"}\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/passengers",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "passengers"]
+				}
+			}
+		},
+		{
+			"name": "Delete Passengers by PNR",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/passengers/PNR789012",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "passengers", "PNR789012"]
+				}
+			}
+		},
+		{
+			"name": "Get Passengers - Non-existing PNR",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/passengers/NONEXISTENT",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "passengers", "NONEXISTENT"]
+				}
+			}
+		},
+		{
+			"name": "Save Passengers - More than 6 (Error)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"pnr\": \"PNR999999\",\n  \"passengers\": [\n    {\"name\": \"P1\", \"age\": 25, \"gender\": \"Male\", \"seatNumber\": \"C1\"},\n    {\"name\": \"P2\", \"age\": 30, \"gender\": \"Female\", \"seatNumber\": \"C2\"},\n    {\"name\": \"P3\", \"age\": 35, \"gender\": \"Male\", \"seatNumber\": \"C3\"},\n    {\"name\": \"P4\", \"age\": 40, \"gender\": \"Female\", \"seatNumber\": \"C4\"},\n    {\"name\": \"P5\", \"age\": 45, \"gender\": \"Male\", \"seatNumber\": \"C5\"},\n    {\"name\": \"P6\", \"age\": 50, \"gender\": \"Female\", \"seatNumber\": \"C6\"},\n    {\"name\": \"P7\", \"age\": 55, \"gender\": \"Male\", \"seatNumber\": \"C7\"}\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/passengers",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "passengers"]
+				}
+			}
+		},
+		{
+			"name": "Save Passengers - Invalid Age (Error)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"pnr\": \"PNR888888\",\n  \"passengers\": [\n    {\n      \"name\": \"Invalid Age\",\n      \"age\": -5,\n      \"gender\": \"Male\",\n      \"seatNumber\": \"D1\"\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/passengers",
+					"host": ["{{baseUrl}}"],
+					"path": ["api", "passengers"]
+				}
+			}
+		},
+		{
+			"name": "Swagger UI",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/swagger-ui.html",
+					"host": ["{{baseUrl}}"],
+					"path": ["swagger-ui.html"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8084",
+			"type": "string"
+		}
+	]
+}

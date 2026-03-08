@@ -1,0 +1,332 @@
+{
+	"info": {
+		"_postman_id": "train-service-collection",
+		"name": "Railway Train Service API",
+		"description": "Postman collection for testing the Railway Train Service endpoints. Includes tests for both direct service calls (port 8082) and API Gateway routing (port 8080).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Direct Train Service (Port 8082)",
+			"item": [
+				{
+					"name": "Create Train",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"trainNumber\": \"12345\",\n  \"trainName\": \"Express Train\",\n  \"sourceStation\": \"New Delhi\",\n  \"destinationStation\": \"Mumbai Central\",\n  \"classes\": [\n    {\n      \"classType\": \"AC First Class\",\n      \"totalSeats\": 50,\n      \"fare\": 2500.00\n    },\n    {\n      \"classType\": \"AC Second Class\",\n      \"totalSeats\": 100,\n      \"fare\": 1800.00\n    },\n    {\n      \"classType\": \"Sleeper\",\n      \"totalSeats\": 200,\n      \"fare\": 800.00\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/trains",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"trains"
+							]
+						},
+						"description": "Creates a new train with multiple classes and seat configurations"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Trains",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/trains",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"trains"
+							]
+						},
+						"description": "Retrieves all trains in the system"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Train by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/trains/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"trains",
+								"1"
+							]
+						},
+						"description": "Retrieves a specific train by its ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Trains by Route",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/trains/search?source=New Delhi&destination=Mumbai Central",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"trains",
+								"search"
+							],
+							"query": [
+								{
+									"key": "source",
+									"value": "New Delhi"
+								},
+								{
+									"key": "destination",
+									"value": "Mumbai Central"
+								}
+							]
+						},
+						"description": "Searches for trains between source and destination stations"
+					},
+					"response": []
+				}
+			],
+			"description": "Direct calls to train-service on port 8082"
+		},
+		{
+			"name": "Via API Gateway (Port 8080)",
+			"item": [
+				{
+					"name": "Create Train via Gateway",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"trainNumber\": \"67890\",\n  \"trainName\": \"Superfast Express\",\n  \"sourceStation\": \"Chennai Central\",\n  \"destinationStation\": \"Bangalore City\",\n  \"classes\": [\n    {\n      \"classType\": \"AC First Class\",\n      \"totalSeats\": 40,\n      \"fare\": 1500.00\n    },\n    {\n      \"classType\": \"AC Second Class\",\n      \"totalSeats\": 80,\n      \"fare\": 1000.00\n    },\n    {\n      \"classType\": \"Sleeper\",\n      \"totalSeats\": 150,\n      \"fare\": 400.00\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/trains",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trains"
+							]
+						},
+						"description": "Creates a new train through the API Gateway"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Trains via Gateway",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/trains",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trains"
+							]
+						},
+						"description": "Retrieves all trains through the API Gateway"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Train by ID via Gateway",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/trains/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trains",
+								"1"
+							]
+						},
+						"description": "Retrieves a specific train by ID through the API Gateway"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Trains via Gateway",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/trains/search?source=Chennai Central&destination=Bangalore City",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"trains",
+								"search"
+							],
+							"query": [
+								{
+									"key": "source",
+									"value": "Chennai Central"
+								},
+								{
+									"key": "destination",
+									"value": "Bangalore City"
+								}
+							]
+						},
+						"description": "Searches for trains between stations through the API Gateway"
+					},
+					"response": []
+				}
+			],
+			"description": "Calls to train-service through API Gateway on port 8080"
+		},
+		{
+			"name": "Error Testing",
+			"item": [
+				{
+					"name": "Create Duplicate Train (Error Test)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"trainNumber\": \"12345\",\n  \"trainName\": \"Duplicate Train\",\n  \"sourceStation\": \"Test Station\",\n  \"destinationStation\": \"Test Destination\",\n  \"classes\": [\n    {\n      \"classType\": \"Sleeper\",\n      \"totalSeats\": 100,\n      \"fare\": 500.00\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/trains",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"trains"
+							]
+						},
+						"description": "Tests duplicate train number error handling (should return 409 Conflict)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Non-existent Train (Error Test)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/trains/999999",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"trains",
+								"999999"
+							]
+						},
+						"description": "Tests train not found error handling (should return 404 Not Found)"
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid Train Data (Error Test)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"trainNumber\": \"\",\n  \"trainName\": \"\",\n  \"sourceStation\": \"\",\n  \"destinationStation\": \"\",\n  \"classes\": []\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/trains",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"trains"
+							]
+						},
+						"description": "Tests validation error handling with empty/invalid data"
+					},
+					"response": []
+				}
+			],
+			"description": "Tests for error scenarios and exception handling"
+		}
+	],
+	"variable": [
+		{
+			"key": "train_service_url",
+			"value": "http://localhost:8082",
+			"type": "string"
+		},
+		{
+			"key": "gateway_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}

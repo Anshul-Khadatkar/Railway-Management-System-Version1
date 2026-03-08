@@ -1,0 +1,553 @@
+		"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8084",
+			"type": "string"
+		}
+	]
+}			"url": {
+							"raw": "{{baseUrl}}/api-docs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api-docs"
+							]
+						},
+						"description": "Get OpenAPI specification in JSON format"
+					},
+					"response": []
+				}
+			],
+			"description": "API documentation endpoints"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+			"name": "API Documentation",
+			"item": [
+				{
+					"name": "Swagger UI",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/swagger-ui.html",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"swagger-ui.html"
+							]
+						},
+						"description": "Access Swagger UI for interactive API documentation"
+					},
+					"response": []
+				},
+				{
+					"name": "OpenAPI JSON",
+					"request": {
+						"method": "GET",
+						"header": [],
+			 {\n      \"name\": \"Duplicate PNR Test\",\n      \"age\": 30,\n      \"gender\": \"Male\",\n      \"seatNumber\": \"E1\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/passengers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"passengers"
+							]
+						},
+						"description": "Try to save passengers with an already existing PNR"
+					},
+					"response": []
+				}
+			],
+			"description": "Test validation rules and error handling"
+		},
+		{
+		 message about existing PNR\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.include('already exist');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pnr\": \"PNR123456\",\n  \"passengers\": [\n   	"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"passengers"
+							]
+						},
+						"description": "Try to save passengers with missing/empty required fields"
+					},
+					"response": []
+				},
+				{
+					"name": "Save Passengers - Duplicate PNR",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"pm.test(\"Error				"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pnr\": \"\",\n  \"passengers\": [\n    {\n      \"name\": \"\",\n      \"age\": null,\n      \"gender\": \"\",\n      \"seatNumber\": \"\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/passengers",
+							"host": [
+											{
+					"name": "Save Passengers - Missing Required Fields",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Validation error for missing fields\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.error).to.eql('Validation Error');",
+									"});"
+								],
+				"raw",
+							"raw": "{\n  \"pnr\": \"PNR888888\",\n  \"passengers\": [\n    {\n      \"name\": \"Invalid Age Passenger\",\n      \"age\": -5,\n      \"gender\": \"Male\",\n      \"seatNumber\": \"D1\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/passengers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"passengers"
+							]
+						},
+						"description": "Try to save passenger with invalid (negative) age"
+					},
+					"response": []
+				},
+esponse.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Validation error for age\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.error).to.eql('Validation Error');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": 						"url": {
+							"raw": "{{baseUrl}}/api/passengers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"passengers"
+							]
+						},
+						"description": "Try to save more than 6 passengers (should return validation error)"
+					},
+					"response": []
+				},
+				{
+					"name": "Save Passengers - Invalid Age",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.r\", \"seatNumber\": \"C2\"},\n    {\"name\": \"Passenger 3\", \"age\": 35, \"gender\": \"Male\", \"seatNumber\": \"C3\"},\n    {\"name\": \"Passenger 4\", \"age\": 40, \"gender\": \"Female\", \"seatNumber\": \"C4\"},\n    {\"name\": \"Passenger 5\", \"age\": 45, \"gender\": \"Male\", \"seatNumber\": \"C5\"},\n    {\"name\": \"Passenger 6\", \"age\": 50, \"gender\": \"Female\", \"seatNumber\": \"C6\"},\n    {\"name\": \"Passenger 7\", \"age\": 55, \"gender\": \"Male\", \"seatNumber\": \"C7\"}\n  ]\n}"
+						},
+allowed');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pnr\": \"PNR999999\",\n  \"passengers\": [\n    {\"name\": \"Passenger 1\", \"age\": 25, \"gender\": \"Male\", \"seatNumber\": \"C1\"},\n    {\"name\": \"Passenger 2\", \"age\": 30, \"gender\": \"Femalen Tests",
+			"item": [
+				{
+					"name": "Save Passengers - More than 6 Passengers",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"pm.test(\"Error message about maximum passengers\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.include('Maximum 6 passengers 						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/passengers/NONEXISTENT",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"passengers",
+								"NONEXISTENT"
+							]
+						},
+						"description": "Try to delete passengers for a non-existing PNR (should return 404)"
+					},
+					"response": []
+				}
+			],
+			"description": "Core passenger management operations"
+		},
+		{
+			"name": "Validatiosting",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"pm.test(\"Error message contains PNR not found\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.include('No passengers found for PNR');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+mpty;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/passengers/PNR789012",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"passengers",
+								"PNR789012"
+							]
+						},
+						"description": "Delete passengers for an existing PNR"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Passengers by PNR - Non-exi		"description": "Try to retrieve passengers for a non-existing PNR (should return 404)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Passengers by PNR - Existing",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});",
+									"",
+									"pm.test(\"Response body is empty\", function () {",
+									"    pm.expect(pm.response.text()).to.be.etion () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.include('No passengers found for PNR');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/passengers/NONEXISTENT",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"passengers",
+								"NONEXISTENT"
+							]
+						},
+				 [
+								"api",
+								"passengers",
+								"PNR123456"
+							]
+						},
+						"description": "Retrieve passengers for an existing PNR"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Passengers by PNR - Non-existing",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"pm.test(\"Error message contains PNR not found\", functa).to.have.property('pnr');",
+									"    pm.expect(jsonData).to.have.property('passengers');",
+									"    pm.expect(jsonData.passengers).to.be.an('array');",
+									"    pm.expect(jsonData.passengers.length).to.be.greaterThan(0);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/passengers/PNR123456",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path":": "Save maximum allowed passengers (6) for a PNR"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Passengers by PNR - Existing",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response contains passengers\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonDae\",\n      \"seatNumber\": \"B4\"\n    },\n    {\n      \"name\": \"Eve Wilson\",\n      \"age\": 29,\n      \"gender\": \"Female\",\n      \"seatNumber\": \"B5\"\n    },\n    {\n      \"name\": \"Frank Miller\",\n      \"age\": 45,\n      \"gender\": \"Male\",\n      \"seatNumber\": \"B6\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/passengers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"passengers"
+							]
+						},
+						"description\"PNR789012\",\n  \"passengers\": [\n    {\n      \"name\": \"Alice Smith\",\n      \"age\": 25,\n      \"gender\": \"Female\",\n      \"seatNumber\": \"B1\"\n    },\n    {\n      \"name\": \"Bob Johnson\",\n      \"age\": 35,\n      \"gender\": \"Male\",\n      \"seatNumber\": \"B2\"\n    },\n    {\n      \"name\": \"Charlie Brown\",\n      \"age\": 40,\n      \"gender\": \"Male\",\n      \"seatNumber\": \"B3\"\n    },\n    {\n      \"name\": \"Diana Prince\",\n      \"age\": 32,\n      \"gender\": \"Femal",
+									"});",
+									"",
+									"pm.test(\"All 6 passengers saved\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.passengers).to.have.lengthOf(6);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pnr\": ": "{{baseUrl}}/api/passengers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"passengers"
+							]
+						},
+						"description": "Save passenger details for a valid PNR with 2 passengers"
+					},
+					"response": []
+				},
+				{
+					"name": "Save Passengers - Maximum 6 Passengers",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);,
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pnr\": \"PNR123456\",\n  \"passengers\": [\n    {\n      \"name\": \"John Doe\",\n      \"age\": 30,\n      \"gender\": \"Male\",\n      \"seatNumber\": \"A1\"\n    },\n    {\n      \"name\": \"Jane Doe\",\n      \"age\": 28,\n      \"gender\": \"Female\",\n      \"seatNumber\": \"A2\"\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw				"    pm.expect(jsonData).to.have.property('pnr');",
+									"    pm.expect(jsonData).to.have.property('passengers');",
+									"    pm.expect(jsonData.passengers).to.be.an('array');",
+									"});",
+									"",
+									"pm.test(\"PNR matches request\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.pnr).to.eql('PNR123456');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST"": "Health check endpoints to verify service status"
+		},
+		{
+			"name": "Passenger Management",
+			"item": [
+				{
+					"name": "Save Passengers - Valid Request",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has PNR and passengers\", function () {",
+									"    var jsonData = pm.response.json();",
+					json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "Service Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Check if the passenger service is running and healthy"
+					},
+					"response": []
+				}
+			],
+			"descriptionn System - Passenger Service API Collection\n\nThis collection contains all the endpoints for managing passenger details in the railway reservation system.\n\n**Base URL:** http://localhost:8084\n**API Documentation:** http://localhost:8084/swagger-ui.html\n\n**Features:**\n- Save passenger details for a booking (PNR)\n- Retrieve passengers by PNR\n- Delete passengers when booking is cancelled\n- Maximum 6 passengers per booking validation\n- Comprehensive error handling",
+		"schema": "https://schema.getpostman.com/{
+	"info": {
+		"_postman_id": "passenger-service-api",
+		"name": "Passenger Service API",
+		"description": "Smart Railway Reservatio

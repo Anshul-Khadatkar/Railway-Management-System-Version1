@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "Booking Service API",
+    "description": "Railway Reservation System - Booking Service API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 1,\n  \"trainId\": 1,\n  \"sourceStation\": \"Delhi\",\n  \"destinationStation\": \"Mumbai\",\n  \"journeyDate\": \"2026-04-15\",\n  \"passengers\": [\n    {\n      \"name\": \"John Doe\",\n      \"age\": 30,\n      \"gender\": \"MALE\"\n    },\n    {\n      \"name\": \"Jane Smith\",\n      \"age\": 28,\n      \"gender\": \"FEMALE\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8086/api/bookings",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8086",
+          "path": ["api", "bookings"]
+        },
+        "description": "Create a new train ticket booking with passenger details"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Booking by PNR",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8086/api/bookings/pnr/1234567890",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8086",
+          "path": ["api", "bookings", "pnr", "1234567890"]
+        },
+        "description": "Retrieve booking details using PNR number"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Bookings by User ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8086/api/bookings/user/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8086",
+          "path": ["api", "bookings", "user", "1"]
+        },
+        "description": "Retrieve all bookings for a specific user"
+      },
+      "response": []
+    },
+    {
+      "name": "Cancel Booking",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8086/api/bookings/1234567890",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8086",
+          "path": ["api", "bookings", "1234567890"]
+        },
+        "description": "Cancel a booking using PNR number"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Booking - Maximum Passengers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 2,\n  \"trainId\": 102,\n  \"sourceStation\": \"Bangalore\",\n  \"destinationStation\": \"Chennai\",\n  \"journeyDate\": \"2026-05-20\",\n  \"passengers\": [\n    {\"name\": \"Passenger 1\", \"age\": 25, \"gender\": \"MALE\"},\n    {\"name\": \"Passenger 2\", \"age\": 30, \"gender\": \"FEMALE\"},\n    {\"name\": \"Passenger 3\", \"age\": 35, \"gender\": \"MALE\"},\n    {\"name\": \"Passenger 4\", \"age\": 40, \"gender\": \"FEMALE\"},\n    {\"name\": \"Passenger 5\", \"age\": 45, \"gender\": \"MALE\"},\n    {\"name\": \"Passenger 6\", \"age\": 50, \"gender\": \"FEMALE\"}\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8086/api/bookings",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8086",
+          "path": ["api", "bookings"]
+        },
+        "description": "Test booking with maximum allowed passengers (6)"
+      },
+      "response": []
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8086/actuator/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8086",
+          "path": ["actuator", "health"]
+        },
+        "description": "Check service health status"
+      },
+      "response": []
+    },
+    {
+      "name": "Swagger UI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8086/swagger-ui.html",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8086",
+          "path": ["swagger-ui.html"]
+        },
+        "description": "Access Swagger UI documentation"
+      },
+      "response": []
+    }
+  ]
+}

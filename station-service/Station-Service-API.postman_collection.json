@@ -1,0 +1,452 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Station Service API",
+		"description": "Complete API collection for Railway Management System - Station Service\n\nThis collection includes all endpoints for managing railway stations:\n- Get all stations\n- Get station by code\n- Create new station\n- Get stations by city\n\nBase URL: http://localhost:8083",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get All Stations",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response is an array\", function () {",
+							"    pm.expect(pm.response.json()).to.be.an('array');",
+							"});",
+							"",
+							"pm.test(\"Response contains stations\", function () {",
+							"    const stations = pm.response.json();",
+							"    pm.expect(stations.length).to.be.greaterThan(0);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/stations",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"stations"
+					]
+				},
+				"description": "Retrieves all stations from the database."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Station by Code - CSMT",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Station code is CSMT\", function () {",
+							"    const station = pm.response.json();",
+							"    pm.expect(station.stationCode).to.eql('CSMT');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/stations/CSMT",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"stations",
+						"CSMT"
+					]
+				},
+				"description": "Retrieves CSMT station details."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Station by Code - PUNE",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Station code is PUNE\", function () {",
+							"    const station = pm.response.json();",
+							"    pm.expect(station.stationCode).to.eql('PUNE');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/stations/PUNE",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"stations",
+						"PUNE"
+					]
+				},
+				"description": "Retrieves Pune Junction station details."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Station by Code - Invalid",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"    pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Error response structure\", function () {",
+							"    const response = pm.response.json();",
+							"    pm.expect(response).to.have.property('status');",
+							"    pm.expect(response).to.have.property('error');",
+							"    pm.expect(response).to.have.property('message');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/stations/INVALID",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"stations",
+						"INVALID"
+					]
+				},
+				"description": "Test case for invalid station code."
+			},
+			"response": []
+		},
+		{
+			"name": "Create New Station - Mumbai Airport",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"pm.test(\"Station created successfully\", function () {",
+							"    const station = pm.response.json();",
+							"    pm.expect(station.stationCode).to.eql('BOM');",
+							"    pm.expect(station.city).to.eql('Mumbai');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stationCode\": \"BOM\",\n    \"stationName\": \"Mumbai Airport\",\n    \"city\": \"Mumbai\",\n    \"state\": \"Maharashtra\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/stations",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"stations"
+					]
+				},
+				"description": "Creates Mumbai Airport station."
+			},
+			"response": []
+		},
+		{
+			"name": "Create Station - Kolkata Airport",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"",
+							"pm.test(\"Station created successfully\", function () {",
+							"    const station = pm.response.json();",
+							"    pm.expect(station.stationCode).to.eql('KOAA');",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"stationCode\": \"KOAA\",\n    \"stationName\": \"Kolkata Airport\",\n    \"city\": \"Kolkata\",\n    \"state\": \"West Bengal\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/stations",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"stations"
+					]
+				},
+				"description": "Creates Kolkata Airport station."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Stations by City - Mumbai",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"All stations are in Mumbai\", function () {",
+							"    const stations = pm.response.json();",
+							"    stations.forEach(function(station) {",
+							"        pm.expect(station.city).to.eql('Mumbai');",
+							"    });",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/stations/city/Mumbai",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"stations",
+						"city",
+						"Mumbai"
+					]
+				},
+				"description": "Retrieves all stations in Mumbai."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Stations by City - Pune",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"All stations are in Pune\", function () {",
+							"    const stations = pm.response.json();",
+							"    stations.forEach(function(station) {",
+							"        pm.expect(station.city).to.eql('Pune');",
+							"    });",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/stations/city/Pune",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"stations",
+						"city",
+						"Pune"
+					]
+				},
+				"description": "Retrieves all stations in Pune."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Stations by City - Empty Result",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response is empty array\", function () {",
+							"    const stations = pm.response.json();",
+							"    pm.expect(stations).to.be.an('array');",
+							"    pm.expect(stations).to.have.lengthOf(0);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/api/stations/city/NonExistentCity",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"stations",
+						"city",
+						"NonExistentCity"
+					]
+				},
+				"description": "Test case for city with no stations."
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8083",
+			"type": "string"
+		}
+	]
+}
